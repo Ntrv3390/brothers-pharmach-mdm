@@ -25,8 +25,14 @@ For full deploy script (`build_and_deploy_all.sh`):
 - `TOMCAT_HOME`
 - Optional tunnel controls:
   - `START_CLOUDFLARE_TUNNEL=1`
-  - `CLOUDFLARE_TUNNEL_ID`
-  - `CLOUDFLARE_CONFIG_FILE`
+  - `CLOUDFLARE_CONFIG_FILE` (for host cloudflared mode)
+
+For Docker tunnel mode (`hmdm-server/docker-compose.yml` + `build_and_deploy_all_docker.sh`):
+
+- `CLOUDFLARED_CONFIG_DIR` in `hmdm-server/.env`
+- Directory must contain:
+  - `config.yml`
+  - `<tunnel-uuid>.json` credentials file
 
 For keystore generation (`generate_keystore.sh`):
 
@@ -57,6 +63,12 @@ For keystore generation (`generate_keystore.sh`):
 2. Start services:
    - `cd hmdm-server`
    - `docker compose up -d --build`
+3. Or run the repo-level orchestration script:
+  - `./build_and_deploy_all_docker.sh`
+  - Optional flags:
+    - `FORCE_RECREATE_VOLUMES=1` (reset DB volume)
+    - `RUN_ANDROID_APK_DEPLOY=1` (build + copy APK + update DB metadata)
+    - `RUN_DEMO_SQL=1 DEMO_SQL_FILE=insert_demo_data_h0001.sql` (seed demo data)
 
 ### Option B: WAR + Tomcat deployment
 
